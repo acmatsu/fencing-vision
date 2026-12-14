@@ -133,7 +133,7 @@ input[type=range]{width:120px;vertical-align:middle}
    定数
    ========================================================================= */
 // 画面に出す版数。読み込まれているのが最新かどうかをここで判別する
-const APP_VERSION    = 'v12';
+const APP_VERSION    = 'v13';
 const KP_SCORE_MIN   = 0.3;   // 5.4 信頼度しきい値
 const V_MAX_DEFAULT  = 5.0;   // 体幹長/秒
 const V_GAMMA_DEFAULT = 0.6;  // 色カーブ。<1 で低速側を引き伸ばす
@@ -1611,7 +1611,7 @@ function saveViewSettings(){
     if(raw){
       const o = JSON.parse(raw);
       if(isFinite(o.gamma) && o.gamma >= 0.3 && o.gamma <= 1.5) vGamma = o.gamma;
-      if(o.model === 'movenet' || o.model === 'blazepose') modelName = o.model;
+      if(o.model === 'movenet' || o.model === 'blazepose' || o.model === 'blazepose_full') modelName = o.model;
       mirrorOn = !!o.mirror;
       // tipMul は以前保存していたが、UIを外したので読み戻さない（常に既定の等倍）
     }
